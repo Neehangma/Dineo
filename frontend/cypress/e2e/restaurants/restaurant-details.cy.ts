@@ -15,7 +15,7 @@ function restaurantList(body: unknown): RestaurantRecord[] {
   return [];
 }
 
-describe("MealNest restaurant details", () => {
+describe("Dineo restaurant details", () => {
   it("opens a real restaurant by MongoDB id and exposes its public reviews section", function () {
     if (!Cypress.env("userEmail") || !Cypress.env("userPassword")) {
       this.skip();
@@ -25,7 +25,7 @@ describe("MealNest restaurant details", () => {
     cy.request(`${Cypress.env("apiUrl")}/api/restaurants?limit=1`).then(({ body }) => {
       const [restaurant] = restaurantList(body);
       if (!restaurant) {
-        throw new Error("The MealNest API did not return a restaurant for the details test.");
+        throw new Error("The Dineo API did not return a restaurant for the details test.");
       }
 
       cy.visit(`/restaurants/${restaurant._id}`);

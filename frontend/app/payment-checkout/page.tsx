@@ -225,7 +225,7 @@ export default function PaymentCheckoutPage() {
       </div>
     </main>
 
-    <footer className="customer-footer payment-checkout-footer"><div><h2>MealNest</h2><p>Premium dining logistics and reservations for the modern connoisseur.</p></div><nav aria-label="Platform links"><h3>Platform</h3><a href="#">About Us</a><a href="#">Press</a><a href="#">Careers</a></nav><nav aria-label="Support links"><h3>Support</h3><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Contact</a></nav><div><h3>Connect</h3><div className="social-row"><Icon name="check"/><Icon name="check"/><Icon name="check"/></div><p>&copy; 2024 MealNest. All rights reserved.</p></div></footer>
+    <footer className="customer-footer payment-checkout-footer"><div><h2>Dineo</h2><p>Premium dining logistics and reservations for the modern connoisseur.</p></div><nav aria-label="Platform links"><h3>Platform</h3><a href="#">About Us</a><a href="#">Press</a><a href="#">Careers</a></nav><nav aria-label="Support links"><h3>Support</h3><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Contact</a></nav><div><h3>Connect</h3><div className="social-row"><Icon name="check"/><Icon name="check"/><Icon name="check"/></div><p>&copy; 2024 Dineo. All rights reserved.</p></div></footer>
 
     {pinOpen && <div className="payment-success-modal" role="dialog" aria-modal="true" aria-labelledby="transaction-pin-title" aria-describedby="transaction-pin-description">
       <div className="payment-success-modal-content">

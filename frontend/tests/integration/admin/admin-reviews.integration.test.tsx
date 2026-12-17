@@ -20,7 +20,7 @@ const review = {
   userId: "user-1",
   restaurantId: "restaurant-1",
   reservationId: "reservation-1",
-  customer: { name: "MealNest User", email: "user@example.com" },
+  customer: { name: "Dineo User", email: "user@example.com" },
   restaurant: { name: "Tavola", cuisine: "Italian" },
   reservation: { date: "2026-07-20", reservationDate: "2026-07-20", time: "7:00 PM", status: "completed" },
   rating: 4,
@@ -43,7 +43,7 @@ beforeEach(() => {
 test("shows the submitted user, restaurant, review details, filters, and sorting", async () => {
   const user = userEvent.setup();
   render(<AdminReviewsPage />);
-  expect(await screen.findByText("MealNest User")).toBeVisible();
+  expect(await screen.findByText("Dineo User")).toBeVisible();
   expect(screen.getByText("user@example.com")).toBeVisible();
   expect(screen.getAllByText("Tavola")).toHaveLength(2);
   expect(screen.getByText("Italian")).toBeVisible();
@@ -57,11 +57,11 @@ test("shows the submitted user, restaurant, review details, filters, and sorting
 
 test("does not return to a permanent loading state after the initial reviews load", async () => {
   render(<AdminReviewsPage />);
-  expect(await screen.findByText("MealNest User")).toBeVisible();
+  expect(await screen.findByText("Dineo User")).toBeVisible();
 
   await new Promise((resolve) => window.setTimeout(resolve, 400));
 
-  expect(screen.getByText("MealNest User")).toBeVisible();
+  expect(screen.getByText("Dineo User")).toBeVisible();
   expect(screen.queryByText("Loading user reviews...")).not.toBeInTheDocument();
   expect(getAdminReviewsAction).toHaveBeenCalledTimes(1);
 });

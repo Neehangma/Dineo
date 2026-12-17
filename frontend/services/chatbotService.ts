@@ -14,11 +14,11 @@ export async function sendChatbotMessage(message: string): Promise<string> {
 
   const body = await response.json().catch(() => null) as ChatbotApiResponse | null;
   if (!response.ok) {
-    throw new Error(body?.message || "Unable to contact the MealNest Assistant.");
+    throw new Error(body?.message || "Unable to contact the Dineo Assistant.");
   }
   const reply = body?.reply || body?.data?.reply;
   if (!reply?.trim()) {
-    throw new Error("The MealNest Assistant returned an empty response.");
+    throw new Error("The Dineo Assistant returned an empty response.");
   }
   return reply.trim();
 }

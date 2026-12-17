@@ -69,12 +69,12 @@ export default function BookingConfirmationPage() {
             </ul>
           </div>
 
-          <div className="confirmation-closing"><p>We look forward to hosting you!</p><p className="team-signature">MealNest Team</p></div>
+          <div className="confirmation-closing"><p>We look forward to hosting you!</p><p className="team-signature">Dineo Team</p></div>
           <div className="confirmation-actions"><Link href="/dashboard/user/reservations" className="view-reservations">View My Reservations</Link><Link href="/dashboard/user" className="back-to-dashboard">Back to Dashboard</Link></div>
         </div>
       </div>
     </main>
 
-    <footer className="customer-footer booking-confirmation-footer"><div><h2>MealNest</h2><p>Premium dining logistics and reservations for the modern connoisseur.</p></div><nav aria-label="Platform links"><h3>Platform</h3><a href="#">About Us</a><a href="#">Press</a><a href="#">Careers</a></nav><nav aria-label="Support links"><h3>Support</h3><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Contact</a></nav><div><h3>Connect</h3><div className="social-row"><Icon name="check"/><Icon name="check"/><Icon name="check"/></div><p>&copy; 2024 MealNest. All rights reserved.</p></div></footer>
+    <footer className="customer-footer booking-confirmation-footer"><div><h2>Dineo</h2><p>Premium dining logistics and reservations for the modern connoisseur.</p></div><nav aria-label="Platform links"><h3>Platform</h3><a href="#">About Us</a><a href="#">Press</a><a href="#">Careers</a></nav><nav aria-label="Support links"><h3>Support</h3><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Contact</a></nav><div><h3>Connect</h3><div className="social-row"><Icon name="check"/><Icon name="check"/><Icon name="check"/></div><p>&copy; 2024 Dineo. All rights reserved.</p></div></footer>
   </div>;
 }

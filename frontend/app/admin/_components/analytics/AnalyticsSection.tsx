@@ -73,7 +73,7 @@ export default function AnalyticsSection() {
   return (
     <section className={styles.analyticsSection} aria-labelledby="analytics-heading">
       <div className={styles.analyticsHeading}>
-        <div><h2 id="analytics-heading">Analytics</h2><p>Live insights from MealNest activity.</p></div>
+        <div><h2 id="analytics-heading">Analytics</h2><p>Live insights from Dineo activity.</p></div>
         <AnalyticsRangeFilter value={range} onChange={(nextRange) => {
           setRange(nextRange);
           setLoading(true);

@@ -1,4 +1,4 @@
-describe("MealNest public navigation", () => {
+describe("Dineo public navigation", () => {
   it("links the landing page to authentication and restaurant discovery", () => {
     cy.visit("/");
 

@@ -1,4 +1,4 @@
-describe("MealNest admin review management", () => {
+describe("Dineo admin review management", () => {
   it("loads the protected review filters for a configured administrator", function () {
     const email = String(Cypress.env("adminEmail") || "");
     const password = String(Cypress.env("adminPassword") || "");

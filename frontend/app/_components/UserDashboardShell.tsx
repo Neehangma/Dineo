@@ -43,7 +43,7 @@ export default function UserDashboardShell({ children }: { children: React.React
       <Sidebar open={sidebarOpen} onNavigate={() => setSidebarOpen(false)} />
       {sidebarOpen && <button type="button" className="dash-sidebar-backdrop" aria-label="Close dashboard navigation" onClick={() => setSidebarOpen(false)} />}
       <div className="user-dashboard-content">{children}</div>
-      {/* MealNest AI chatbot is mounted only for authenticated user routes. */}
+      {/* Dineo AI chatbot is mounted only for authenticated user routes. */}
       {user?.role === "user" && <Chatbot />}
     </div>
   </UserDashboardContext.Provider>;

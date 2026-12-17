@@ -1,5 +1,5 @@
 process.env.NODE_ENV = "test";
-process.env.JWT_SECRET = process.env.JWT_SECRET || "mealnest-e2e-only-secret";
+process.env.JWT_SECRET = process.env.JWT_SECRET || "dineo-e2e-only-secret";
 
 require("tsx/cjs");
 const { MongoMemoryServer } = require("mongodb-memory-server");

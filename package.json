@@ -1,4 +1,5 @@
 {
+  "name": "dineo-web-api",
   "dependencies": {
     "@types/multer": "^2.2.0",
     "multer": "^2.2.0",

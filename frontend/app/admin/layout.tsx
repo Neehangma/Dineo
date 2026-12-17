@@ -6,8 +6,8 @@ import styles from "./admin.module.css";
 import AdminShell from "./_components/AdminShell";
 
 export const metadata: Metadata = {
-  title: "MealNest Admin",
-  description: "MealNest system management dashboard",
+  title: "Dineo Admin",
+  description: "Dineo system management dashboard",
 };
 
 export default async function AdminLayout({

@@ -1,6 +1,6 @@
-# MealNest Production Deployment
+# Dineo Production Deployment
 
-MealNest is deployed as two services from this repository:
+Dineo is deployed as two services from this repository:
 
 - Vercel root directory: `frontend`
 - Render root directory: `backend`
@@ -75,7 +75,7 @@ Open `http://localhost:3000`.
 From the repository root:
 
 ```bash
-docker build -t mealnest-backend ./backend
+docker build -t dineo-backend ./backend
 ```
 
 The multi-stage image compiles TypeScript and contains production dependencies only.
@@ -83,7 +83,7 @@ The multi-stage image compiles TypeScript and contains production dependencies o
 ## 6. Run the Docker image
 
 ```bash
-docker run --rm --name mealnest-backend -p 8088:8088 --env-file backend/.env mealnest-backend
+docker run --rm --name dineo-backend -p 8088:8088 --env-file backend/.env dineo-backend
 ```
 
 When Docker connects to a database on the host, `127.0.0.1` refers to the container. Prefer Atlas or use a Docker-compatible host address for local testing.
@@ -99,7 +99,7 @@ Expected response:
 ```json
 {
   "success": true,
-  "message": "MealNest API is running"
+  "message": "Dineo API is running"
 }
 ```
 
@@ -178,7 +178,7 @@ Set it for Production and Preview as appropriate. Do not include `/api`.
 After Vercel assigns the production domain, set:
 
 ```text
-FRONTEND_URL=https://your-mealnest-project.vercel.app
+FRONTEND_URL=https://your-dineo-project.vercel.app
 ```
 
 The backend normalizes a trailing slash and allows `http://localhost:3000` for local development. It does not use wildcard CORS with credentials.

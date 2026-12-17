@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Dineo dining logo</title>
+  <circle cx="60" cy="60" r="47" fill="#fffaf6" stroke="#a9510a" stroke-width="3"/>
+  <circle cx="60" cy="60" r="38" fill="none" stroke="#e3c9b7" stroke-width="1.5"/>
+  <path d="M34 63h52M39 64c2 15 10 23 21 23s19-8 21-23" fill="none" stroke="#a9510a" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M45 72c5 4 10 6 15 6s10-2 15-6" fill="none" stroke="#d9823b" stroke-linecap="round" stroke-width="3"/>
+  <path d="M43 31v19m-5-19v8m10-8v8m-5 11v12m34-31c-5 7-7 13-7 20v11m0-11h11" fill="none" stroke="#a9510a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="2.5" fill="#d9823b"/>
+</svg>

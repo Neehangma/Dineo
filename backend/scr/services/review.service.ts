@@ -28,7 +28,7 @@ function formatPublicReview(review) {
     _id: review._id.toString(),
     id: review._id.toString(),
     restaurantId: review.restaurantId.toString(),
-    userName: review.userName || "MealNest User",
+    userName: review.userName || "Dineo User",
     rating: review.rating,
     comment: review.comment,
     createdAt: review.createdAt,

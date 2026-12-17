@@ -151,7 +151,7 @@ export default function UserDetailsModal({ open, loading, error, details, fallba
                   </section>
 
                   <section>
-                    <h3 className={styles.userDetailsSectionTitle}>MealNest activity</h3>
+                    <h3 className={styles.userDetailsSectionTitle}>Dineo activity</h3>
                     <div className={styles.userActivityGrid}>
                       <div><strong>{details.activity.totalReservations}</strong><span>Total reservations</span></div>
                       <div><strong>{details.activity.upcomingReservations}</strong><span>Upcoming</span></div>

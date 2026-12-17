@@ -174,7 +174,7 @@ export default function AdminBookingsPage() {
             <div>
               <p className={styles.eyebrow}>Reservation directory</p>
               <h1>Bookings Management</h1>
-              <p className={styles.subtitle}>Bookings grouped by their unique MealNest restaurant.</p>
+              <p className={styles.subtitle}>Bookings grouped by their unique Dineo restaurant.</p>
             </div>
           </div>
 

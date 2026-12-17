@@ -284,7 +284,7 @@ export default function ProfileSettingsClient({ user }: { user: ProfileUser }) {
 
       <footer className="customer-footer profile-settings-footer">
         <div>
-          <h2>MealNest</h2>
+          <h2>Dineo</h2>
           <p>Premium dining logistics and reservations for the modern connoisseur.</p>
         </div>
         <nav aria-label="Platform links">
@@ -306,7 +306,7 @@ export default function ProfileSettingsClient({ user }: { user: ProfileUser }) {
             <Icon name="globe" />
             <Icon name="share" />
           </div>
-          <p>&copy; 2024 MealNest. All rights reserved.</p>
+          <p>&copy; 2024 Dineo. All rights reserved.</p>
         </div>
       </footer>
 

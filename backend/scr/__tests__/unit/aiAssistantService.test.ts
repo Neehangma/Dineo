@@ -1,6 +1,6 @@
 const { __testables } = require("../../services/aiAssistantService");
 
-describe("MealNest AI local fallback", () => {
+describe("Dineo AI local fallback", () => {
   test("uses only supplied database restaurants in recommendations", () => {
     const reply = __testables.localReply("Recommend Italian restaurants", {
       restaurants: [],

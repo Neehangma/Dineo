@@ -10,8 +10,8 @@ jest.mock("../services/emailService", () => ({
 
 const stateFile = path.join(__dirname, ".memory-server.json");
 const { uri } = JSON.parse(fs.readFileSync(stateFile, "utf8"));
-if (!/^mongodb:\/\/127\.0\.0\.1:/.test(uri) || !uri.includes("mealnest_cw2_test")) {
-  throw new Error("Automated tests may only use the MealNest in-memory database");
+if (!/^mongodb:\/\/127\.0\.0\.1:/.test(uri) || !uri.includes("dineo_cw2_test")) {
+  throw new Error("Automated tests may only use the Dineo in-memory database");
 }
 
 process.env.NODE_ENV = "test";
@@ -25,7 +25,7 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
-  if (mongoose.connection.host !== "127.0.0.1" || mongoose.connection.name !== "mealnest_cw2_test") {
+  if (mongoose.connection.host !== "127.0.0.1" || mongoose.connection.name !== "dineo_cw2_test") {
     throw new Error("Refusing to clean a non-test database");
   }
   await Promise.all(Object.values(mongoose.connection.collections).map((collection: any) => collection.deleteMany({})));

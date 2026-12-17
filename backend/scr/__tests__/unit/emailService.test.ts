@@ -12,8 +12,8 @@ describe("booking email service", () => {
     jest.doMock("nodemailer", () => ({ createTransport }));
     process.env.EMAIL_USER = " mailer@example.com ";
     process.env.EMAIL_PASSWORD = " test-only-password ";
-    process.env.EMAIL_FROM_NAME = "MealNest Tests";
-    process.env.EMAIL_FROM = " MealNest Tests <mailer@example.com> ";
+    process.env.EMAIL_FROM_NAME = "Dineo Tests";
+    process.env.EMAIL_FROM = " Dineo Tests <mailer@example.com> ";
     process.env.ADMIN_EMAIL = " admin@example.com ";
     process.env.EMAIL_HOST = " smtp.gmail.com ";
     process.env.EMAIL_PORT = " 465 ";
@@ -80,7 +80,7 @@ describe("booking email service", () => {
     expect(sendMail).toHaveBeenCalledTimes(1);
     const message = sendMail.mock.calls[0][0];
     expect(message).toMatchObject({
-      from: "MealNest Tests <mailer@example.com>",
+      from: "Dineo Tests <mailer@example.com>",
       to: "user@example.com",
     });
     expect(message.bcc).toBeUndefined();
@@ -140,9 +140,9 @@ describe("booking email service", () => {
 
     const message = sendMail.mock.calls[0][0];
     expect(message).toMatchObject({
-      from: "MealNest Tests <mailer@example.com>",
+      from: "Dineo Tests <mailer@example.com>",
       to: "user@example.com",
-      subject: "Reset your MealNest password",
+      subject: "Reset your Dineo password",
     });
     expect(message.html).toContain("http://localhost:3000/reset-password/secure-reset-token");
     expect(message.html).toContain("Dawa &lt;Sherpa&gt;");
@@ -150,8 +150,8 @@ describe("booking email service", () => {
   });
 
   test.each([
-    ["sendBookingCancellationEmail", "MealNest booking cancelled", "Booking Cancelled"],
-    ["sendReservationUpdatedEmail", "MealNest reservation updated", "Reservation Updated"],
+    ["sendBookingCancellationEmail", "Dineo booking cancelled", "Booking Cancelled"],
+    ["sendReservationUpdatedEmail", "Dineo reservation updated", "Reservation Updated"],
   ])("sends %s to the authenticated user's email", async (method, subject, heading) => {
     sendMail.mockResolvedValue({ messageId: "reservation-change" });
     await emailService[method]({

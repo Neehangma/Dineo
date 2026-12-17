@@ -24,11 +24,11 @@ export async function sendChatMessage(req: Request, res: Response): Promise<void
     const result = await getAiAssistantReply(message, userId);
     res.status(200).json({ success: true, data: result });
   } catch (error) {
-    console.error("MealNest AI assistant error:", error);
+    console.error("Dineo AI assistant error:", error);
     res.status(200).json({
       success: true,
       data: {
-        reply: "I can still help with MealNest navigation and reservations. Please try asking about a restaurant or cuisine.",
+        reply: "I can still help with Dineo navigation and reservations. Please try asking about a restaurant or cuisine.",
         source: "fallback",
         restaurants: [],
       },

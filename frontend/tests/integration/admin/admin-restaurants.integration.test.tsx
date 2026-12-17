@@ -70,7 +70,7 @@ beforeEach(() => {
       },
       bookings: [{
         _id: "booking-1",
-        customer: { id: "user-1", name: "MealNest User", email: "user@example.com" },
+        customer: { id: "user-1", name: "Dineo User", email: "user@example.com" },
         reservationDate: "2026-02-01",
         date: "2026-02-01",
         time: "7:00 PM",
@@ -80,7 +80,7 @@ beforeEach(() => {
       }],
       reviews: [{
         id: "review-1",
-        customerName: "MealNest User",
+        customerName: "Dineo User",
         rating: 5,
         comment: "Excellent dinner.",
         status: "published",

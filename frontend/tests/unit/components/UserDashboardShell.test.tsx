@@ -19,10 +19,10 @@ jest.mock("@/app/dashboard/user/_components/Sidebar", () =>
 beforeEach(() => jest.mocked(getUserData).mockClear());
 
 test("loads the user, renders shell children, and controls mobile navigation", async () => {
-  jest.mocked(getUserData).mockResolvedValue({ id: "1", email: "user@example.com", fullName: "MealNest User", role: "user" });
+  jest.mocked(getUserData).mockResolvedValue({ id: "1", email: "user@example.com", fullName: "Dineo User", role: "user" });
   render(<UserDashboardShell><p>Protected content</p></UserDashboardShell>);
   expect(screen.getByText("Protected content")).toBeVisible();
-  await waitFor(() => expect(screen.getByText("MealNest User")).toBeVisible());
+  await waitFor(() => expect(screen.getByText("Dineo User")).toBeVisible());
   await userEvent.click(screen.getByRole("button", { name: "Open navigation" }));
   expect(screen.getByRole("button", { name: "Close dashboard navigation" })).toBeVisible();
   await userEvent.click(screen.getByRole("button", { name: "Close dashboard navigation" }));

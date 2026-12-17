@@ -168,7 +168,7 @@ export default function ReservationsPage() {
         <header className="reservations-header">
           <div>
             <h1>My Reservations</h1>
-            <p>Restaurants you have personally booked with MealNest.</p>
+            <p>Restaurants you have personally booked with Dineo.</p>
           </div>
           <Link href="/dashboard/user#restaurants" className="new-reservation-button">+ New Reservation</Link>
         </header>

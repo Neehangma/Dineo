@@ -132,7 +132,7 @@ export default function ChangePasswordClient() {
 
       <footer className="customer-footer change-password-footer">
         <div>
-          <h2>MealNest</h2>
+          <h2>Dineo</h2>
           <p>Premium dining logistics and reservations for the modern connoisseur.</p>
         </div>
         <nav aria-label="Platform links">
@@ -154,7 +154,7 @@ export default function ChangePasswordClient() {
             <Icon name="lock" />
             <Icon name="lock" />
           </div>
-          <p>&copy; 2024 MealNest. All rights reserved.</p>
+          <p>&copy; 2024 Dineo. All rights reserved.</p>
         </div>
       </footer>
     </div>

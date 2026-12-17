@@ -48,9 +48,9 @@ export default function Home() {
   return (
     <main className="home-page">
       <nav className="home-nav">
-        <Link href="/" className="home-brand" aria-label="MealNest home">
-          <Image src="/images/Logo.png" alt="MealNest logo" width={54} height={54} priority />
-          <span>MealNest</span>
+        <Link href="/" className="home-brand" aria-label="Dineo home">
+          <Image src="/images/dineo-logo.svg" alt="Dineo logo" width={54} height={54} priority />
+          <span>Dineo</span>
         </Link>
         <button
           type="button"
@@ -79,7 +79,7 @@ export default function Home() {
         <div className="home-hero-overlay" />
         <div className="home-hero-content">
           <p className="home-kicker">Premium Dining Reservations</p>
-          <h1>Reserve your perfect table with MealNest.</h1>
+          <h1>Reserve your perfect table with Dineo.</h1>
           <p>Discover restaurants, book tables, and manage your dining journey from one simple place.</p>
           <div className="home-hero-actions">
             <Link className="home-primary" href="/signup">Create Account</Link>
@@ -91,7 +91,7 @@ export default function Home() {
       <section className="landing-discovery-section">
         <div className="landing-benefits">
           <div className="landing-section-heading">
-            <h2><span aria-hidden="true">◆</span> Why Choose MealNest? <span aria-hidden="true">◆</span></h2>
+            <h2><span aria-hidden="true">◆</span> Why Choose Dineo? <span aria-hidden="true">◆</span></h2>
             <i aria-hidden="true" />
           </div>
           <div className="landing-benefit-grid">
@@ -131,8 +131,8 @@ export default function Home() {
       <footer className="home-footer">
         <div className="footer-content">
           <div className="footer-brand">
-            <Image src="/images/Logo.png" alt="MealNest" width={48} height={48} />
-            <h3>MealNest</h3>
+            <Image src="/images/dineo-logo.svg" alt="Dineo" width={48} height={48} />
+            <h3>Dineo</h3>
             <p>Premium dining reservations made simple.</p>
           </div>
           <div className="footer-links">
@@ -142,7 +142,7 @@ export default function Home() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} MealNest. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Dineo. All rights reserved.</p>
         </div>
       </footer>
     </main>

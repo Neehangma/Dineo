@@ -138,7 +138,7 @@ export default function AdminReviewsPage() {
           <div>
             <p className={styles.eyebrow}>Customer feedback</p>
             <h1>Reviews Management</h1>
-            <p className={styles.subtitle}>Moderate real reviews submitted after MealNest reservations.</p>
+            <p className={styles.subtitle}>Moderate real reviews submitted after Dineo reservations.</p>
           </div>
         </div>
 

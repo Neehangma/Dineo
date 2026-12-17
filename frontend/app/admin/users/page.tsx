@@ -462,7 +462,7 @@ export default function AdminUsersPage() {
           <div className={styles.heroRow}>
             <div>
               <h1 className={styles.title}>Admin User Management</h1>
-              <p className={styles.subtitle}>View, search, create, edit, and delete MealNest users.</p>
+              <p className={styles.subtitle}>View, search, create, edit, and delete Dineo users.</p>
             </div>
             <button className={styles.dateButton} type="button" onClick={openCreateModal}>
               <Icon name="plus" size={18} />

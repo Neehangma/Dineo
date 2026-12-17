@@ -31,7 +31,7 @@ export default function DashboardHeader({
   searchQuery?: string;
   onSearchChange?: (value: string) => void;
 }) {
-  const displayName = user?.fullName || "MealNest User";
+  const displayName = user?.fullName || "Dineo User";
   const pathname = usePathname();
   const avatar = user?.profilePicture;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -62,8 +62,8 @@ export default function DashboardHeader({
           <span />
         </button>
         <Link href="/dashboard/user" className="dash-header-brand">
-          <Image src="/images/Logo.png" alt="MealNest logo" width={40} height={40} priority />
-          <span>MealNest</span>
+          <Image src="/images/dineo-logo.svg" alt="Dineo logo" width={40} height={40} priority />
+          <span>Dineo</span>
         </Link>
       </div>
 

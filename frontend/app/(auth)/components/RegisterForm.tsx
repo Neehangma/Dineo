@@ -73,7 +73,7 @@ export default function RegisterForm() {
     <main className="register-wrapper">
       <section className="register-card">
         <div className="register-left">
-          <h2 className="logo-light">MealNest</h2>
+          <h2 className="logo-light">Dineo</h2>
           <div className="image-content">
             <span>Premium Dining Reservations</span>
             <h1>Reserve your perfect table with ease.</h1>
@@ -84,7 +84,7 @@ export default function RegisterForm() {
         <div className="register-right">
           <div className="auth-form-card">
             <h1>Create Account</h1>
-            <p>Join MealNest and start booking your favorite restaurants.</p>
+            <p>Join Dineo and start booking your favorite restaurants.</p>
 
             <form ref={formRef} onSubmit={handleSubmit}>
               <label htmlFor="fullName">Full Name</label>

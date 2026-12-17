@@ -6,7 +6,7 @@ const API_BASE_URL = API_URL;
 export async function POST(request: Request) {
   const token = await getTokenCookie();
   if (!token) {
-    return Response.json({ message: "Please log in to use the MealNest Assistant." }, { status: 401 });
+    return Response.json({ message: "Please log in to use the Dineo Assistant." }, { status: 401 });
   }
 
   try {
@@ -20,9 +20,9 @@ export async function POST(request: Request) {
       body: JSON.stringify({ message: body?.message }),
       cache: "no-store",
     });
-    const data = await response.json().catch(() => ({ message: "The MealNest Assistant returned an invalid response." }));
+    const data = await response.json().catch(() => ({ message: "The Dineo Assistant returned an invalid response." }));
     return Response.json(data, { status: response.status });
   } catch {
-    return Response.json({ message: "Unable to contact the MealNest Assistant." }, { status: 502 });
+    return Response.json({ message: "Unable to contact the Dineo Assistant." }, { status: 502 });
   }
 }

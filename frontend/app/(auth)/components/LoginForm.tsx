@@ -41,14 +41,14 @@ export default function LoginForm() {
             <h1>Savor the precision of fine dining.</h1>
             <p>
               Experience seamless reservations and curated culinary adventures
-              with MealNest.
+              with Dineo.
             </p>
           </div>
         </section>
 
         <section className="auth-form-section">
           <div className="auth-form-card">
-            <h2 className="logo">MealNest</h2>
+            <h2 className="logo">Dineo</h2>
             <h1>Welcome Back</h1>
             <p>Please enter your details to sign in.</p>
             <form onSubmit={handleSubmit}>

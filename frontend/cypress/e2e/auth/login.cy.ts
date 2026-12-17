@@ -1,4 +1,4 @@
-describe("MealNest login", () => {
+describe("Dineo login", () => {
   it("keeps the public login and registration routes available", () => {
     cy.visit("/login");
     cy.contains("h1", "Welcome Back").should("be.visible");

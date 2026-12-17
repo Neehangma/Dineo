@@ -44,11 +44,11 @@ app.use(
 );
 
 app.get("/", (_req, res) => {
-  res.send("MealNest Backend Running");
+  res.send("Dineo Backend Running");
 });
 
 app.get("/api/health", (_req, res) => {
-  res.status(200).json({ success: true, message: "MealNest API is running" });
+  res.status(200).json({ success: true, message: "Dineo API is running" });
 });
 
 // Public restaurant browsing must be registered before the authenticated
@@ -57,7 +57,7 @@ app.use("/api/v1/restaurants", restaurantRoutes);
 app.use("/api/v1", userRoutes);
 app.use("/api/restaurants", restaurantRoutes);
 app.use("/api", userRoutes);
-// MealNest AI chatbot (authenticated users only).
+// Dineo AI chatbot (authenticated users only).
 app.use("/api/chatbot", chatbotRoutes);
 app.use("/api/ai-assistant", chatbotRoutes);
 
@@ -90,7 +90,7 @@ const startServer = async () => {
   }
 
   const server = app.listen(PORT, "0.0.0.0", () => {
-    console.log(`MealNest backend running on port ${PORT}`);
+    console.log(`Dineo backend running on port ${PORT}`);
     console.log(`Local API base URL: http://127.0.0.1:${PORT}/api`);
     console.log(`Flutter Android emulator API base URL: http://10.0.2.2:${PORT}/api`);
   });

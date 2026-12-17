@@ -1,4 +1,4 @@
-describe("MealNest reservations", () => {
+describe("Dineo reservations", () => {
   it("loads the authenticated customer's reservation tabs", function () {
     if (!Cypress.env("userEmail") || !Cypress.env("userPassword")) {
       this.skip();

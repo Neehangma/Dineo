@@ -19,7 +19,7 @@ export default async function ProfilePage() {
   return (
     <ProfileSettingsClient
       user={{
-        fullName: user.fullName || "MealNest User",
+        fullName: user.fullName || "Dineo User",
         email: user.email,
         phoneNumber: user.phoneNumber || "",
         profilePicture: user.profilePicture || fallbackAvatar,

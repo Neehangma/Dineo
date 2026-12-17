@@ -3,8 +3,8 @@ const path = require("path");
 const { MongoMemoryServer } = require("mongodb-memory-server");
 
 module.exports = async () => {
-  const server = await MongoMemoryServer.create({ instance: { dbName: "mealnest_cw2_test" } });
-  const uri = server.getUri("mealnest_cw2_test");
+  const server = await MongoMemoryServer.create({ instance: { dbName: "dineo_cw2_test" } });
+  const uri = server.getUri("dineo_cw2_test");
   if (!/^mongodb:\/\/127\.0\.0\.1:/.test(uri)) throw new Error("Refusing non-memory MongoDB test URI");
   process.env.NODE_ENV = "test";
   process.env.MONGO_URI = uri;
@@ -12,5 +12,5 @@ module.exports = async () => {
   delete process.env.EMAIL_USER;
   delete process.env.EMAIL_PASSWORD;
   fs.writeFileSync(path.join(__dirname, ".memory-server.json"), JSON.stringify({ uri }));
-  global.__MEALNEST_MEMORY_SERVER__ = server;
+  global.__DINEO_MEMORY_SERVER__ = server;
 };

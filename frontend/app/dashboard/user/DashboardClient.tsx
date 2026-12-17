@@ -52,7 +52,7 @@ export default function DashboardClient({ user }: { user: DashboardUser }) {
   const [error, setError] = useState("");
   const { searchQuery } = useUserDashboardShell();
 
-  const displayName = user?.fullName || "MealNest User";
+  const displayName = user?.fullName || "Dineo User";
   const firstName = displayName.split(" ")[0];
   const today = useMemo(() => formatToday(), []);
 

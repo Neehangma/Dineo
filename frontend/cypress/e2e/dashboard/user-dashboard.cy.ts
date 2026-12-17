@@ -1,4 +1,4 @@
-describe("MealNest user dashboard", () => {
+describe("Dineo user dashboard", () => {
   it("shows live customer dashboard sections after login", function () {
     if (!Cypress.env("userEmail") || !Cypress.env("userPassword")) {
       this.skip();

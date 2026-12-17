@@ -2,10 +2,10 @@ const Restaurant = require("../models/restaurant.model");
 const Reservation = require("../models/reservation.model");
 const Review = require("../models/review.model");
 
-const SYSTEM_PROMPT = `You are MealNest Assistant.
+const SYSTEM_PROMPT = `You are Dineo Assistant.
 You only answer restaurant-related questions.
 You help users discover restaurants, compare restaurants, recommend cuisines,
-explain menus, guide bookings, reservations, favourites, reviews, and MealNest usage.
+explain menus, guide bookings, reservations, favourites, reviews, and Dineo usage.
 Never invent restaurant information. Never expose database internals, API keys,
 JWT tokens, passwords, or payment PINs. If data is unavailable, say so politely.
 Keep answers short, friendly, and useful.`;
@@ -13,7 +13,7 @@ Keep answers short, friendly, and useful.`;
 const BOOKING_GUIDE =
   "To make a reservation: open a restaurant, choose a date and time, select the number of guests and a table, then proceed to payment. Your reservation is confirmed after payment.";
 const NO_MATCH =
-  "I couldn't find a matching restaurant in MealNest. Try another cuisine or restaurant.";
+  "I couldn't find a matching restaurant in Dineo. Try another cuisine or restaurant.";
 
 type RestaurantContext = {
   id: string;
@@ -136,8 +136,8 @@ function localReply(message: string, context: any): string {
   }
   if (/(my reservation|my booking|upcoming booking|what restaurant have i booked)/.test(lower)) {
     const bookings = context.reservations.filter((item: any) => item.status !== "cancelled");
-    if (!bookings.length) return "You do not have any active MealNest reservations yet.";
-    return `Your MealNest reservations are: ${bookings
+    if (!bookings.length) return "You do not have any active Dineo reservations yet.";
+    return `Your Dineo reservations are: ${bookings
       .slice(0, 5)
       .map((item: any) => `${item.restaurantName} on ${item.date} at ${item.time}`)
       .join("; ")}.`;
@@ -145,23 +145,23 @@ function localReply(message: string, context: any): string {
   if (/(cuisine|food type|types of food)/.test(lower) && !context.matches.length) {
     const cuisines = [...new Set(context.restaurants.map((item: any) => item.cuisine))].sort();
     return cuisines.length
-      ? `MealNest currently offers: ${cuisines.join(", ")}.`
-      : "Cuisine information is not available in MealNest right now.";
+      ? `Dineo currently offers: ${cuisines.join(", ")}.`
+      : "Cuisine information is not available in Dineo right now.";
   }
   if (/(favourite|favorite)/.test(lower)) {
-    return "Open a restaurant and use its favourite control to save it. You can review saved restaurants from your MealNest favourites.";
+    return "Open a restaurant and use its favourite control to save it. You can review saved restaurants from your Dineo favourites.";
   }
   if (context.matches.length) {
     const descriptions = context.matches.map((restaurant: RestaurantContext) => {
       const price = restaurant.price === null ? "" : `, around Rs.${restaurant.price}`;
       return `${restaurant.name} (${restaurant.cuisine}, ${restaurant.rating.toFixed(1)}★${price}, ${restaurant.location})`;
     });
-    return `I found ${descriptions.join("; ")} in MealNest.`;
+    return `I found ${descriptions.join("; ")} in Dineo.`;
   }
   if (/(restaurant|cuisine|menu|price|rating|review|location|open|available|recommend)/.test(lower)) {
     return NO_MATCH;
   }
-  return "I can help with MealNest restaurants, cuisines, menus, reviews, favourites, and reservations. What would you like to find?";
+  return "I can help with Dineo restaurants, cuisines, menus, reviews, favourites, and reservations. What would you like to find?";
 }
 
 async function geminiReply(message: string, context: any): Promise<string> {
@@ -176,7 +176,7 @@ async function geminiReply(message: string, context: any): Promise<string> {
   });
   const request = ai.models.generateContent({
     model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
-    contents: `User question: ${message}\nMealNest database context: ${safeContext}`,
+    contents: `User question: ${message}\nDineo database context: ${safeContext}`,
     config: { systemInstruction: SYSTEM_PROMPT, maxOutputTokens: 700 },
   });
   const timeout = new Promise<never>((_, reject) =>
@@ -193,7 +193,7 @@ export async function getAiAssistantReply(message: string, userId: string) {
   try {
     context = await databaseContext(message, userId);
   } catch (error) {
-    console.error("MealNest AI database context error:", error);
+    console.error("Dineo AI database context error:", error);
     context = { restaurants: [], matches: [], reservations: [], reviews: [] };
   }
 
@@ -202,7 +202,7 @@ export async function getAiAssistantReply(message: string, userId: string) {
     return { reply, source: "gemini", restaurants: context.matches };
   } catch (error) {
     console.warn(
-      "MealNest AI provider failed; using local fallback:",
+      "Dineo AI provider failed; using local fallback:",
       error instanceof Error ? error.message : "unknown error",
     );
     return {

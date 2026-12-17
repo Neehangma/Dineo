@@ -10,7 +10,7 @@ import styles from "./Chatbot.module.css";
 const WELCOME_MESSAGE: ChatMessageData = {
   id: "welcome",
   role: "assistant",
-  text: "Hi! I’m the MealNest AI Assistant. How can I help with your dining experience today?",
+  text: "Hi! I’m the Dineo AI Assistant. How can I help with your dining experience today?",
 };
 
 function messageId() {
@@ -49,7 +49,7 @@ export default function Chatbot() {
       setMessages((current) => [...current, {
         id: messageId(),
         role: "assistant",
-        text: error instanceof Error ? error.message : "The MealNest Assistant is unavailable right now.",
+        text: error instanceof Error ? error.message : "The Dineo Assistant is unavailable right now.",
       }]);
     } finally {
       setLoading(false);
@@ -57,18 +57,18 @@ export default function Chatbot() {
   }
 
   return (
-    <aside className={styles.chatbot} aria-label="MealNest AI Assistant">
+    <aside className={styles.chatbot} aria-label="Dineo AI Assistant">
       <section className={`${styles.window} ${open ? styles.windowOpen : ""}`} aria-hidden={!open}>
         <header className={styles.header}>
           <span className={styles.headerAvatar} aria-hidden="true">MN</span>
-          <div><h2>MealNest AI</h2><p><span /> Online assistant</p></div>
-          <button type="button" aria-label="Close MealNest AI" onClick={() => setOpen(false)}>×</button>
+          <div><h2>Dineo AI</h2><p><span /> Online assistant</p></div>
+          <button type="button" aria-label="Close Dineo AI" onClick={() => setOpen(false)}>×</button>
         </header>
 
         <div className={styles.messages} aria-live="polite">
           {messages.map((message) => <ChatMessage key={message.id} message={message} />)}
           {loading && (
-            <div className={`${styles.messageRow} ${styles.assistantRow}`} aria-label="MealNest AI is typing">
+            <div className={`${styles.messageRow} ${styles.assistantRow}`} aria-label="Dineo AI is typing">
               <span className={styles.avatar} aria-hidden="true">MN</span>
               <span className={styles.typing}><i /><i /><i /></span>
             </div>
@@ -82,7 +82,7 @@ export default function Chatbot() {
       <button
         type="button"
         className={`${styles.launcher} ${open ? styles.launcherOpen : ""}`}
-        aria-label={open ? "Close MealNest AI" : "Open MealNest AI"}
+        aria-label={open ? "Close Dineo AI" : "Open Dineo AI"}
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
       >

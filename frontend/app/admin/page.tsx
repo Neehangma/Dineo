@@ -165,7 +165,7 @@ export default async function AdminDashboardPage() {
             <div className={styles.panelHeader}>
               <div>
                 <h2 className={styles.panelTitle}>Recent Admin Activity</h2>
-                <p className={styles.tableMeta}>Operational events across MealNest.</p>
+                <p className={styles.tableMeta}>Operational events across Dineo.</p>
               </div>
             </div>
             <div className={styles.activityGrid}>

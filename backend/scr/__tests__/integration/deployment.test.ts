@@ -8,7 +8,7 @@ describe("deployment endpoints and CORS", () => {
     expect(response.status).toBe(200);
     expect(response.body).toEqual({
       success: true,
-      message: "MealNest API is running",
+      message: "Dineo API is running",
     });
   });
 

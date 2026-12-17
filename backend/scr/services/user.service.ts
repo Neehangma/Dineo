@@ -948,7 +948,7 @@ async function getAdminRestaurantDetails(restaurantId) {
     })),
     reviews: result.reviews.slice(0, 10).map((review) => ({
       id: review._id.toString(),
-      customerName: review.userId?.fullName || review.userName || "MealNest user",
+      customerName: review.userId?.fullName || review.userName || "Dineo user",
       rating: review.rating,
       comment: review.comment,
       status: review.status || "published",
@@ -960,7 +960,7 @@ async function getAdminRestaurantDetails(restaurantId) {
 async function getAdminDashboardStats() {
   const result = await userRepository.getAdminDashboardStats();
   const activities = [
-    ...result.recentUsers.map((user) => ({ type: "user", title: "User registered", text: `${user.fullName || "A user"} joined MealNest.`, createdAt: user.createdAt })),
+    ...result.recentUsers.map((user) => ({ type: "user", title: "User registered", text: `${user.fullName || "A user"} joined Dineo.`, createdAt: user.createdAt })),
     ...result.recentRestaurants.map((restaurant) => ({ type: "restaurant", title: "Restaurant updated", text: `${restaurant.name} was updated.`, createdAt: restaurant.updatedAt })),
     ...result.recentBookings.map((booking) => ({ type: "booking", title: "Booking created", text: `${booking.user?.fullName || "A user"} booked ${booking.restaurant?.name || booking.restaurantName || "a restaurant"}.`, createdAt: booking.createdAt })),
   ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).slice(0, 6);

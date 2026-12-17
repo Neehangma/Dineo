@@ -56,7 +56,7 @@ export default function NewPasswordForm({ token }: { token: string }) {
     <main className="login-wrapper">
       <section className="auth-form-card">
         <h1>Choose a New Password</h1>
-        <p>Enter and confirm your new MealNest password.</p>
+        <p>Enter and confirm your new Dineo password.</p>
 
         <form onSubmit={handleSubmit}>
           <label htmlFor="new-password">New Password</label>

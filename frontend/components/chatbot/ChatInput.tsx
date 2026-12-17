@@ -21,8 +21,8 @@ export default function ChatInput({
       <input
         value={value}
         maxLength={1_000}
-        placeholder="Ask MealNest AI..."
-        aria-label="Message MealNest AI"
+        placeholder="Ask Dineo AI..."
+        aria-label="Message Dineo AI"
         onChange={(event) => onChange(event.target.value)}
         disabled={disabled}
       />

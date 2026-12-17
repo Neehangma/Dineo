@@ -63,7 +63,7 @@ export default function RestaurantReviews({ restaurantId }: { restaurantId: stri
           {reviews.map((review) => (
             <article key={review._id} className="restaurant-review-item">
               <div>
-                <strong>{review.userName || "MealNest User"}</strong>
+                <strong>{review.userName || "Dineo User"}</strong>
                 <ReviewStars rating={review.rating} />
               </div>
               <p>{review.comment}</p>

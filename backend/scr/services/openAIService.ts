@@ -1,4 +1,4 @@
-const SYSTEM_PROMPT = `You are MealNest AI Assistant.
+const SYSTEM_PROMPT = `You are Dineo AI Assistant.
 
 Help users with:
 - Restaurant recommendations
@@ -10,7 +10,7 @@ Help users with:
 - Profile
 - General application help
 
-MealNest supports simulated eSewa and Mobile Banking payments.
+Dineo supports simulated eSewa and Mobile Banking payments.
 Never claim that you completed a booking, cancellation, payment, or account change.
 If information is unavailable, politely say you don't know instead of making it up.
 Never request passwords, PINs, or payment credentials.
@@ -29,7 +29,7 @@ async function getClient() {
   return client;
 }
 
-export async function getMealNestReply(message: string): Promise<string> {
+export async function getDineoReply(message: string): Promise<string> {
   const ai = await getClient();
   const response = await ai.models.generateContent({
     model: process.env.GEMINI_CHAT_MODEL || "gemini-3.6-flash",

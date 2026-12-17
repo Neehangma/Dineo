@@ -14,7 +14,7 @@ Cypress.Commands.add("loginAsUser", () => {
     );
   }
 
-  cy.session(["MealNest user", email], () => {
+  cy.session(["Dineo user", email], () => {
     cy.visit("/login");
     cy.get("#email").clear().type(email);
     cy.get("#password").clear().type(password, { log: false });

@@ -15,11 +15,11 @@ test("opens without suggested actions and sends a typed message", async () => {
   const user = userEvent.setup();
   render(<Chatbot />);
 
-  await user.click(screen.getByRole("button", { name: "Open MealNest AI" }));
-  expect(screen.getByRole("heading", { name: "MealNest AI" })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Open Dineo AI" }));
+  expect(screen.getByRole("heading", { name: "Dineo AI" })).toBeVisible();
   expect(screen.queryByLabelText("Suggested questions")).not.toBeInTheDocument();
 
-  await user.type(screen.getByRole("textbox", { name: "Message MealNest AI" }), "Payment methods");
+  await user.type(screen.getByRole("textbox", { name: "Message Dineo AI" }), "Payment methods");
   await user.click(screen.getByRole("button", { name: "Send message" }));
   expect(sendChatbotMessage).toHaveBeenCalledWith("Payment methods");
   await waitFor(() => expect(screen.getByText("You can pay by card or cash.")).toBeVisible());

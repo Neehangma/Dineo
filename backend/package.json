@@ -1,7 +1,7 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Dineo restaurant reservation system backend",
   "main": "index.js",
   "scripts": {
     "build": "tsc -p tsconfig.json",

@@ -1,12 +1,12 @@
-# MealNest Cypress tests
+# Dineo Cypress tests
 
-These browser tests cover only workflows that exist in the MealNest frontend:
+These browser tests cover only workflows that exist in the Dineo frontend:
 public navigation, authentication, the user dashboard, reservations, restaurant
 details and admin review management.
 
 ## Prerequisites
 
-Start the existing MealNest frontend and backend yourself before running Cypress:
+Start the existing Dineo frontend and backend yourself before running Cypress:
 
 - Frontend: `http://localhost:3000`
 - Backend: `NEXT_PUBLIC_API_URL`, falling back to `http://localhost:8088`

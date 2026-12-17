@@ -11,13 +11,13 @@ describe("sendChatbotMessage", () => {
     mockFetch.mockReset();
   });
 
-  it("reads the structured reply returned by the MealNest backend", async () => {
+  it("reads the structured reply returned by the Dineo backend", async () => {
     mockFetch.mockResolvedValue({
       ok: true,
       json: async () => ({
         success: true,
         data: {
-          reply: "MealNest offers Thai, Korean, and Japanese restaurants.",
+          reply: "Dineo offers Thai, Korean, and Japanese restaurants.",
           source: "gemini",
           restaurants: [],
         },
@@ -25,7 +25,7 @@ describe("sendChatbotMessage", () => {
     } as Response);
 
     await expect(sendChatbotMessage("Which cuisines are available?")).resolves.toBe(
-      "MealNest offers Thai, Korean, and Japanese restaurants.",
+      "Dineo offers Thai, Korean, and Japanese restaurants.",
     );
   });
 

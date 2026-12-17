@@ -5,7 +5,7 @@ import LandingPage from "@/app/page";
 
 test("renders navigation, hero actions, and the current cuisine discovery section", () => {
   render(<LandingPage />);
-  expect(screen.getByRole("link", { name: "MealNest home" })).toHaveAttribute("href", "/");
+  expect(screen.getByRole("link", { name: "Dineo home" })).toHaveAttribute("href", "/");
   expect(screen.getByRole("link", { name: "Login" })).toHaveAttribute("href", "/login");
   expect(screen.getByRole("link", { name: "Sign Up" })).toHaveAttribute("href", "/signup");
   expect(screen.getByRole("heading", { name: /Reserve your perfect table/ })).toBeVisible();
@@ -16,7 +16,7 @@ test("renders navigation, hero actions, and the current cuisine discovery sectio
   );
 });
 
-test("shows only the cuisines currently promoted by MealNest", () => {
+test("shows only the cuisines currently promoted by Dineo", () => {
   render(<LandingPage />);
   for (const cuisine of ["French", "Japanese", "Thai", "Chinese", "Indian"]) {
     expect(screen.getByRole("img", { name: `${cuisine} cuisine` })).toBeVisible();
