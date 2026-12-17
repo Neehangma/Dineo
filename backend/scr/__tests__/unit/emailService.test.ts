@@ -66,7 +66,7 @@ describe("booking email service", () => {
     expect(sendMail).not.toHaveBeenCalled();
   });
 
-  test("sends a complete escaped confirmation to the fixed testing recipient", async () => {
+  test("sends a complete escaped confirmation to the booking customer", async () => {
     sendMail.mockResolvedValue({ messageId: "test-message" });
     const booking = {
       restaurantName: "Bistro <One>", bookingReference: "MN-123", cuisine: "Italian",
@@ -81,7 +81,7 @@ describe("booking email service", () => {
     const message = sendMail.mock.calls[0][0];
     expect(message).toMatchObject({
       from: "MealNest Tests <mailer@example.com>",
-      to: "admin@example.com",
+      to: "user@example.com",
     });
     expect(message.bcc).toBeUndefined();
     expect(message.subject).toContain("Bistro <One>");

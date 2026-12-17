@@ -55,7 +55,7 @@ export default function RegisterForm() {
 
     if (!result.success) {
       if (process.env.NODE_ENV === "development") {
-        console.error("Registration failed", { message: result.message || "Unknown registration error" });
+        console.warn("Registration failed:", result.message || "Unknown registration error");
       }
       setError(result.message || "Registration failed");
       return;

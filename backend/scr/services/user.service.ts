@@ -591,11 +591,11 @@ async function createReservation(userId, payload) {
   booking.customerName = String(payload.customerName || "").trim() || booking.customerName || user?.fullName?.trim() || user?.name?.trim() || "Guest";
   booking.customerEmail = user?.email || "";
   booking.customerPhone = user?.phoneNumber?.trim() || String(payload.customerPhone || "").trim();
-  let emailSent = null;
+  let emailSent = false;
   let emailError;
 
   const authenticatedEmail = String(user?.email || "").trim().toLowerCase();
-  const confirmationRecipient = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+  const confirmationRecipient = authenticatedEmail;
   const validConfirmationRecipient = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
     confirmationRecipient,
   );
@@ -611,7 +611,8 @@ async function createReservation(userId, payload) {
         recipient: maskEmail(confirmationRecipient),
       });
     }
-    sendBookingConfirmationEmail({
+    try {
+      const emailResult = await sendBookingConfirmationEmail({
         recipientEmail: confirmationRecipient,
         customerName: booking.customerName,
         booking: {
@@ -620,25 +621,25 @@ async function createReservation(userId, payload) {
           customerEmail: authenticatedEmail,
           customerPhone: booking.customerPhone || "",
         },
-      })
-      .then((emailResult) => {
-        if (process.env.NODE_ENV !== "production") {
-          console.log("Booking confirmation email sent", {
-            bookingId: reservation._id.toString(),
-            recipient: maskEmail(confirmationRecipient),
-            messageId: emailResult?.messageId || "available",
-          });
-        }
-      })
-      .catch((error) => {
-        console.warn("Booking remains confirmed although its email could not be sent", {
-          bookingId: reservation._id.toString(),
-          userId: userId.toString(),
-          recipient: maskEmail(confirmationRecipient),
-          code: error?.code || "UNKNOWN",
-          message: error?.message || "Email delivery failed",
-        });
       });
+      emailSent = true;
+      if (process.env.NODE_ENV !== "production") {
+        console.log("Booking confirmation email sent", {
+          bookingId: reservation._id.toString(),
+          recipient: maskEmail(confirmationRecipient),
+          messageId: emailResult?.messageId || "available",
+        });
+      }
+    } catch (error) {
+      emailError = "Confirmation email could not be sent";
+      console.warn("Booking remains confirmed although its email could not be sent", {
+        bookingId: reservation._id.toString(),
+        userId: userId.toString(),
+        recipient: maskEmail(confirmationRecipient),
+        code: error?.code || "UNKNOWN",
+        message: error?.message || "Email delivery failed",
+      });
+    }
   }
 
   return {
@@ -793,7 +794,7 @@ async function sendReservationConfirmation(userId, reservationId) {
 
   const user = await userRepository.findById(userId);
   const authenticatedEmail = String(user?.email || "").trim().toLowerCase();
-  const confirmationRecipient = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+  const confirmationRecipient = authenticatedEmail;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(confirmationRecipient)) {
     throw new HttpException(500, "Booking confirmation recipient is not configured");
   }

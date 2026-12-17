@@ -161,10 +161,14 @@ async function sendBookingConfirmationEmail({ recipientEmail, customerName, book
     !emailConfig.port ||
     !emailConfig.user ||
     !emailConfig.pass ||
-    !emailConfig.from ||
-    !emailConfig.adminEmail
+    !emailConfig.from
   ) {
     throw new Error("Booking email is not configured");
+  }
+
+  const recipient = String(recipientEmail || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
+    throw new Error("Booking confirmation recipient is invalid");
   }
 
   const confirmed = booking || {};
@@ -192,7 +196,7 @@ async function sendBookingConfirmationEmail({ recipientEmail, customerName, book
 
   return deliverEmail({
     from: emailConfig.from,
-    to: emailConfig.adminEmail.toLowerCase(),
+    to: recipient,
     subject: `Booking Confirmed – ${restaurantName.replace(/[\r\n]/g, " ")} – ${reference.replace(/[\r\n]/g, " ")}`,
     html: `<!doctype html><html><body style="margin:0;padding:0;background:#eee6df;font-family:Arial,sans-serif;color:#2b1d17;">
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#eee6df;"><tr><td align="center" style="padding:28px 12px;">

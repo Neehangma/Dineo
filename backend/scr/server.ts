@@ -77,7 +77,18 @@ app.use((error, _req, res, _next) => {
   return sendError(res, status, message, error.details);
 });
 
-const startServer = () => {
+const startServer = async () => {
+  // Do not accept requests until MongoDB is ready. Otherwise Mongoose buffers
+  // queries and callers see a misleading "buffering timed out" error.
+  try {
+    await connectMongo();
+    console.log(`Database connected: ${mongoose.connection.name}`);
+  } catch (error) {
+    console.error(`Database connection failed: ${error.message}`);
+    process.exit(1);
+    return;
+  }
+
   const server = app.listen(PORT, "0.0.0.0", () => {
     console.log(`MealNest backend running on port ${PORT}`);
     console.log(`Local API base URL: http://127.0.0.1:${PORT}/api`);
@@ -88,17 +99,6 @@ const startServer = () => {
     console.error(`Server error: ${error.message}`);
     process.exit(1);
   });
-
-  connectMongo()
-    .then(() => {
-      console.log(`Database connected: ${mongoose.connection.name}`);
-    })
-    .catch((error) => {
-      console.error(`Database error: ${error.message}`);
-      if (process.env.NODE_ENV === "production") {
-        server.close(() => process.exit(1));
-      }
-    });
 
   return server;
 };
